@@ -1,4 +1,4 @@
-const response = await fetch("./nav.html");
+const response = await fetch("/nav.html");
 const html = await response.text();
 
 const doc = new DOMParser().parseFromString(html, "text/html");
