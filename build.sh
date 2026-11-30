@@ -3,8 +3,7 @@
 export PS4='+[$EPOCHREALTIME] '
 set -ex
 
-git rebase main
-git checkout main
+git publish main
 git reset --hard dev
 
 find . -name '*html' | while read f;
