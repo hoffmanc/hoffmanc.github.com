@@ -2,6 +2,36 @@ body {
   background: #fefbd8;
 }
 
+nav ul li {
+  list-style-type: none;
+  float: left;
+  margin: 1em;
+
+  a {
+    text-decoration: none;
+    border: 1px;
+    background: #618685;
+    color: white;
+    padding: 0.25em 1em;
+  }
+
+  a:hover {
+    background: #36486b;
+    color: white;
+    cursor: pointer;
+  }
+}
+
+main {
+  clear: left;
+}
+
+h1 {
+  background: #36486b;
+  color: white;
+  padding: 0.25em;
+}
+
 section {
   margin: 1em;
 }
