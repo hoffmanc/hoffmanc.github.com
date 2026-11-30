@@ -1,14 +1,14 @@
 #!/bin/bash
 
 export PS4='+[$EPOCHREALTIME] '
-set -ex
+set -e
 
 git co publish
 git reset --hard dev
 
-find . -name '*html' | sort -u | while read f;
+find . -name '*html' | while read f;
 do
-  cat header.html $f footer.html > $f.tmp
+  cat templates/header.html $f templates/footer.html > $f.tmp
   mv $f.tmp $f
 done
 
