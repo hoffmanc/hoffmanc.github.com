@@ -4,25 +4,26 @@ body {
 
 nav {
   width: 100%;
+}
 
-  ul li {
+nav ul li {
   list-style-type: none;
   float: left;
   margin: 1em;
+}
 
-  a {
-    text-decoration: none;
-    border: 1px;
-    background: #618685;
-    color: white;
-    padding: 0.25em 1em;
-  }
+nav ul li a {
+  text-decoration: none;
+  border: 1px;
+  background: #618685;
+  color: white;
+  padding: 0.25em 1em;
+}
 
-  a:hover {
-    background: #36486b;
-    color: white;
-    cursor: pointer;
-  }
+nav ul li a:hover {
+  background: #36486b;
+  color: white;
+  cursor: pointer;
 }
 
 main {
