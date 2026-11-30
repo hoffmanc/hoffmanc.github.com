@@ -12,10 +12,14 @@ do
   mv $f.tmp $f
 done
 
-find . -name '*html' | xargs git add
-
 echo "commit? [y/N]"
-[[ `read` == "y" ]] && git commit "publish"
+if [[ `read` == "y" ]]
+then
+  find . -name '*html' | xargs git add
+  git commit "publish"
+else
+  exit
+fi
 
 echo "push? [y/N]"
 [[ `read` == "y" ]] && git push origina publish
