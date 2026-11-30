@@ -9,7 +9,7 @@ git reset --hard dev
 find . -name '*html' | while read f;
 do
   echo `dirname $f`
-  [[ `dirname $f` == "templates" ]] && continue
+  [[ `dirname $f` == "./templates" ]] && continue
   cat templates/header.html $f templates/footer.html > $f.tmp
   mv $f.tmp $f
 done
