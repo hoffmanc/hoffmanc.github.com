@@ -15,4 +15,6 @@ done
 
 find . -name '*html' | xargs git add
 git commit "publish"
-git push origina publish
+
+echo "push? [y/N]"
+[[ `read p` == "y" ]] && git push origina publish
