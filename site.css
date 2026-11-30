@@ -35,3 +35,38 @@ h1 {
 section {
   margin: 1em;
 }
+
+/*
+Source - https://stackoverflow.com/a/17386187
+Posted by Yotam Omer, modified by community. See post 'Timeline' for change history
+Retrieved 2026-11-30, License - CC BY-SA 4.0
+*/
+
+#heart {
+  position: relative;
+  width: 100px;
+  height: 90px;
+  margin-top: 10px;
+}
+
+#heart::before, #heart::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 52px;
+  height: 80px;
+  border-radius: 50px 50px 0 0;
+  background: red;
+}
+
+#heart::before {
+  left: 50px;
+  transform: rotate(-45deg);
+  transform-origin: 0 100%;
+}
+
+#heart::after {
+  left: 0;
+  transform: rotate(45deg);
+  transform-origin: 100% 100%;
+}
