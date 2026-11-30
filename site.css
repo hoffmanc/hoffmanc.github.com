@@ -2,7 +2,10 @@ body {
   background: #fefbd8;
 }
 
-nav ul li {
+nav {
+  width: 100%;
+
+  ul li {
   list-style-type: none;
   float: left;
   margin: 1em;
@@ -43,10 +46,12 @@ Retrieved 2026-11-30, License - CC BY-SA 4.0
 */
 
 #heart {
+  float: right;
   position: relative;
   width: 100px;
   height: 90px;
   margin-top: 10px;
+  margin-right: 10px;
 }
 
 #heart::before, #heart::after {
@@ -56,7 +61,7 @@ Retrieved 2026-11-30, License - CC BY-SA 4.0
   width: 52px;
   height: 80px;
   border-radius: 50px 50px 0 0;
-  background: red;
+  background: #d64161;
 }
 
 #heart::before {
