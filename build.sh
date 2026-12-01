@@ -23,7 +23,7 @@ else
   exit
 fi
 
-echo "push? [y/N]"
+echo "force push? [y/N]"
 read a
-if [[ "$a" == "y" ]] \
-  && git push origina publish
+[[ "$a" == "y" ]] \
+  && git push --force origina publish
