@@ -78,6 +78,7 @@ Retrieved 2026-11-30, License - CC BY-SA 4.0
 }
 
 section#books ul li {
+  list-style-type: none;
   margin: 1em 0;
 }
 
