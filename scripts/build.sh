@@ -27,11 +27,19 @@ done < <(find publish -type f -name '*.html' -print0)
 # Books section
 cat templates/header.html books/templates/header.html > publish/books.html
 
-while IFS=$',' read -r alast afirst title isbn; do
-  sed "s/ISBN/$isbn/g" books/templates/book.html \
-    | sed "s/AUTHOR/$afirst $alast/g" \
-    | sed "s/TITLE/$title/g" \
-    >> publish/books.html
+while IFS=$',' read -r alast afirst title isbn url; do
+  echo "<li>" > /tmp/book
+
+  [[ "$url" != "" ]] && echo "<a href=\"$url\">" >> /tmp/book
+
+  sed "s@ISBN@$isbn@g" books/templates/book.html \
+    | sed "s@AUTHOR@$afirst $alast@g" \
+    | sed "s@TITLE@$title@g" \
+    >> /tmp/book
+
+  [[ "$url" != "" ]] && echo "</a>" >> /tmp/book
+  echo "</li>" >> /tmp/book
+  cat /tmp/book >> publish/books.html
 done < books/list
 
 cat books/templates/footer.html templates/footer.html >> publish/books.html
