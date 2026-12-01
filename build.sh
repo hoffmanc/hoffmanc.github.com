@@ -14,7 +14,8 @@ do
 done
 
 echo "commit? [y/N]"
-if [[ `read` == "y" ]]
+read a
+if [[ "$a" == "y" ]]
 then
   find . -name '*html' | xargs git add
   git commit "publish"
@@ -23,4 +24,6 @@ else
 fi
 
 echo "push? [y/N]"
-[[ `read` == "y" ]] && git push origina publish
+read a
+if [[ "$a" == "y" ]] \
+  && git push origina publish
