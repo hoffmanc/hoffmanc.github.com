@@ -25,7 +25,7 @@ while IFS= read -r -d '' file; do
 done < <(find publish -type f -name '*.html' -print0)
 
 # Books section
-cat templates/header.html books/templates/header.html > publish/books.html
+cat templates/header.html templates/books/header.html > publish/books.html
 
 while IFS=$',' read -r alast afirst title isbn url; do
   echo "<li>" > /tmp/book
@@ -42,7 +42,7 @@ while IFS=$',' read -r alast afirst title isbn url; do
   cat /tmp/book >> publish/books.html
 done < books/list
 
-cat books/templates/footer.html templates/footer.html >> publish/books.html
+cat templates/books/footer.html templates/footer.html >> publish/books.html
 
 # Avoid GitHub Pages' default Jekyll processing.
 touch publish/.nojekyll
