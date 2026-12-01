@@ -106,3 +106,7 @@ footer p#copyleft {
 footer p.heart {
   clear: right;
 }
+
+#gallery img {
+  width: 100%;
+}
