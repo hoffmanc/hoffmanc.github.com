@@ -110,3 +110,7 @@ footer p.heart {
 #gallery img {
   width: 100%;
 }
+
+#gallery ul li {
+  list-style-type: none;
+}
