@@ -77,6 +77,10 @@ Retrieved 2026-11-30, License - CC BY-SA 4.0
   transform-origin: 100% 100%;
 }
 
+section#books ul li {
+  margin: 1em 0;
+}
+
 footer {
   width: 100%;
   background: #36486b;

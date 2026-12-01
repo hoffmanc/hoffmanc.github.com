@@ -10,11 +10,12 @@ mkdir -p publish
 rsync -a \
   --exclude='/.git/' \
   --exclude='/publish/' \
+  --exclude='/books/' \
   ./ publish/
 
 # Wrap each HTML file with the shared header and footer.
 while IFS= read -r -d '' file; do
-  if [[ "$(dirname "$file")" == "publish/templates" ]]; then
+  if [[ "$(dirname "$file")" == *"templates"* ]]; then
     continue
   fi
 
@@ -22,6 +23,18 @@ while IFS= read -r -d '' file; do
   cat publish/templates/header.html "$file" publish/templates/footer.html > "$tmp"
   mv "$tmp" "$file"
 done < <(find publish -type f -name '*.html' -print0)
+
+# Books section
+cat templates/header.html books/templates/header.html > publish/books.html
+
+while IFS=$',' read -r alast afirst title isbn; do
+  sed "s/ISBN/$isbn/g" books/templates/book.html \
+    | sed "s/AUTHOR/$afirst $alast/g" \
+    | sed "s/TITLE/$title/g" \
+    >> publish/books.html
+done < books/list
+
+cat books/templates/footer.html templates/header.html >> publish/books.html
 
 # Avoid GitHub Pages' default Jekyll processing.
 touch publish/.nojekyll
