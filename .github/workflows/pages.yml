@@ -2,7 +2,7 @@ name: Deploy to GitHub Pages
 
 on:
   push:
-    branches: [dev]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -25,7 +25,7 @@ jobs:
       - name: Check out repository, including LFS files
         uses: actions/checkout@v4
         with:
-          ref: dev
+          ref: main
           lfs: true
 
       - name: Build site
