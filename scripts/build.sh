@@ -34,7 +34,7 @@ while IFS=$',' read -r alast afirst title isbn; do
     >> publish/books.html
 done < books/list
 
-cat books/templates/footer.html templates/header.html >> publish/books.html
+cat books/templates/footer.html templates/footer.html >> publish/books.html
 
 # Avoid GitHub Pages' default Jekyll processing.
 touch publish/.nojekyll
