@@ -1,29 +1,27 @@
-#!/bin/bash
+#!/usr/bin/env bash
+set -euo pipefail
 
-export PS4='+[$EPOCHREALTIME] '
-set -e
+# Run from the repository root.
+rm -rf publish
+mkdir -p publish
 
-git co publish
-git reset --hard dev
+# Copy the checked-out site, including downloaded LFS files.
+# Exclude Git metadata and the output directory itself.
+rsync -a \
+  --exclude='/.git/' \
+  --exclude='/publish/' \
+  ./ publish/
 
-find . -name '*html' | while read f;
-do
-  [[ `dirname $f` == "./templates" ]] && continue
-  cat templates/header.html $f templates/footer.html > $f.tmp
-  mv $f.tmp $f
-done
+# Wrap each HTML file with the shared header and footer.
+while IFS= read -r -d '' file; do
+  if [[ "$(dirname "$file")" == "publish/templates" ]]; then
+    continue
+  fi
 
-echo "commit? [y/N]"
-read a
-if [[ "$a" == "y" ]]
-then
-  find . -name '*html' | xargs git add
-  git commit -m "publish"
-else
-  exit
-fi
+  tmp="${file}.tmp"
+  cat publish/templates/header.html "$file" publish/templates/footer.html > "$tmp"
+  mv "$tmp" "$file"
+done < <(find publish -type f -name '*.html' -print0)
 
-echo "force push? [y/N]"
-read a
-[[ "$a" == "y" ]] \
-  && git push --force origina publish
+# Avoid GitHub Pages' default Jekyll processing.
+touch publish/.nojekyll

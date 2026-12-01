@@ -2,7 +2,7 @@ name: Deploy to GitHub Pages
 
 on:
   push:
-    branches: [publish]
+    branches: [dev]
   workflow_dispatch:
 
 permissions:
@@ -25,7 +25,11 @@ jobs:
       - name: Check out repository, including LFS files
         uses: actions/checkout@v4
         with:
+          ref: dev
           lfs: true
+
+      - name: Build site
+        run: bash scripts/build.sh
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
@@ -33,7 +37,7 @@ jobs:
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: publish
 
       - name: Deploy
         id: deployment
