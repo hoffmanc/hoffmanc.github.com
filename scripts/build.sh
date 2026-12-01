@@ -44,7 +44,7 @@ done < books/list
 
 cat templates/books/footer.html templates/footer.html >> publish/books.html
 
-# Images
+# Gallery
 
 cat templates/header.html templates/gallery/header.html > /tmp/gallery
 
