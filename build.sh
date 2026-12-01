@@ -18,7 +18,7 @@ read a
 if [[ "$a" == "y" ]]
 then
   find . -name '*html' | xargs git add
-  git commit "publish"
+  git commit -m "publish"
 else
   exit
 fi
