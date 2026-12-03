@@ -11,6 +11,7 @@ rsync -a \
   --exclude='/.git/' \
   --exclude='/publish/' \
   --exclude='/books/' \
+  --exclude='/feelies/' \
   ./ publish/
 
 # Wrap each HTML file with the shared header and footer.
@@ -32,9 +33,9 @@ while IFS=$',' read -r alast afirst title isbn url; do
 
   [[ "$url" != "" ]] && echo "<a href=\"$url\">" >> /tmp/book
 
-  if ! [[ -f gallery/$isbn-S.jpg ]]
+  if ! [[ -f images/$isbn-S.jpg ]]
   then
-    curl -o gallery/$isbn-S.jpg https://covers.openlibrary.org/b/isbn/${isbn}-S.jpg
+    curl -o images/$isbn-S.jpg https://covers.openlibrary.org/b/isbn/${isbn}-S.jpg
   fi
 
   sed "s@ISBN@$isbn@g" templates/books/book.html \
@@ -50,7 +51,6 @@ done < books/list
 cat templates/books/footer.html templates/footer.html >> publish/books.html
 
 # Gallery
-
 cat templates/header.html templates/gallery/header.html > /tmp/gallery
 
 ls gallery/*.jpg | while read img;
