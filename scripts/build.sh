@@ -32,7 +32,7 @@ while IFS=$',' read -r alast afirst title isbn url; do
 
   [[ "$url" != "" ]] && echo "<a href=\"$url\">" >> /tmp/book
 
-  sed "s@ISBN@$isbn@g" books/templates/book.html \
+  sed "s@ISBN@$isbn@g" templates/books/book.html \
     | sed "s@AUTHOR@$afirst $alast@g" \
     | sed "s@TITLE@$title@g" \
     >> /tmp/book
