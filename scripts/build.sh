@@ -32,6 +32,11 @@ while IFS=$',' read -r alast afirst title isbn url; do
 
   [[ "$url" != "" ]] && echo "<a href=\"$url\">" >> /tmp/book
 
+  if ! [[ -f gallery/$isbn-S.jpg ]]
+  then
+    curl -o gallery/$isbn-S.jpg https://covers.openlibrary.org/b/isbn/${isbn}-S.jpg
+  fi
+
   sed "s@ISBN@$isbn@g" templates/books/book.html \
     | sed "s@AUTHOR@$afirst $alast@g" \
     | sed "s@TITLE@$title@g" \
