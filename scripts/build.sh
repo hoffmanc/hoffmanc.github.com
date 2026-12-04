@@ -20,8 +20,12 @@ while IFS= read -r -d '' file; do
     continue
   fi
 
+  origfile=`echo "$file" | sed 's@publish/@@'`
+  pubdate=`git log -1 --format=%cd --date=iso -- "$origfile"`
+  echo "<div class=\"pubdate\">Last edited: <time datetime=\"$pubdate\">$pubdate</time></div>" > /tmp/publine
+
   tmp="${file}.tmp"
-  cat publish/templates/header.html "$file" publish/templates/footer.html > "$tmp"
+  cat publish/templates/header.html "$file" /tmp/publine publish/templates/footer.html > "$tmp"
   mv "$tmp" "$file"
 done < <(find publish -type f -name '*.html' -print0)
 

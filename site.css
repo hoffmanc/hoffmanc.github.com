@@ -114,3 +114,8 @@ footer p.heart {
 #gallery ul li {
   list-style-type: none;
 }
+
+div.pubdate {
+  margin-left: 1em;
+  margin-bottom: 0.5em;
+}
