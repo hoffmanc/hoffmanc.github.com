@@ -89,22 +89,17 @@ footer {
   padding: 0.25em;
 }
 
-footer p {
-  margin: 0.25em 1em;
-}
-
+footer div,
 footer a,
 footer a:hover,
 footer a:visited {
   color: #d9ecd0;
 }
 
-footer p#copyleft {
-  float: right;
-}
-
-footer p.heart {
-  clear: right;
+footer div {
+  display: inline-block;
+  width: 33%;
+  text-align: center;
 }
 
 #gallery img {
