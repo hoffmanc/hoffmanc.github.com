@@ -8,8 +8,8 @@ nav {
 
 nav>ul>li {
   list-style-type: none;
-  float: left;
-  margin: 1em;
+  display: inline-block;
+  margin: 0.5em;
 }
 
 nav>ul>li>a {
