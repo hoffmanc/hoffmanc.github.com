@@ -50,15 +50,5 @@ done < books/list
 
 cat templates/books/footer.html templates/footer.html >> publish/books.html
 
-# Gallery
-cat templates/header.html templates/gallery/header.html > /tmp/gallery
-
-ls gallery/*.jpg | while read img;
-do
-  echo "<li><img src=\"$img\" /></li>" >> /tmp/gallery
-done
-
-cat /tmp/gallery templates/gallery/footer.html templates/footer.html > publish/gallery.html
-
 # Avoid GitHub Pages' default Jekyll processing.
 touch publish/.nojekyll
