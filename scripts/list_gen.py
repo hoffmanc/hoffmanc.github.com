@@ -49,10 +49,13 @@ with open(list_path, newline="", encoding="utf-8") as f:
 
         td = ET.Element("td")
         tr.append(td)
-        a = ET.Element("a")
-        td.append(a)
-        a.set("href", row["url"])
-        a.text = "Borrow"
+        if row["url"] != "":
+            a = ET.Element("a")
+            td.append(a)
+            a.set("href", row["url"])
+            a.text = "borrow"
+        else:
+            td.text = "unavailable"
 
 tree.write(output_path, encoding="utf-8", xml_declaration=False,
            short_empty_elements=False)
