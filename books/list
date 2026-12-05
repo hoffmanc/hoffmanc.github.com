@@ -1,11 +1,12 @@
-lnkavatara_sutra,Shan,Han,The Lankavatara Sutra,9788120816558,https://archive.org/details/lankavatarasutra0000unse_m7i2
-the_dispossessed,LeGuin,Ursula,The Dispossessed,9780063382930,https://archive.org/details/dispossessed00legu
-brave_new_world,Huxley,Alduous,Brave New World,9780060850524,https://archive.org/details/ost-english-brave_new_world_aldous_huxley
-island,Huxley,Alduous,Island,9780061561795,https://archive.org/details/island0000huxl
-the_winds_twelve_quarters,LeGuin,Ursula,The Wind's Twelve Quarters,9780060914349,https://openlibrary.org/books/OL3308859M/The_wind%27s_twelve_quarters
-be_here_now,Das,Ram,Be Here Now,9780517543054,https://archive.org/details/beherenowremembe0000ramd
-seraphim,Perry,Joshua,Seraphim,9781685891138,
-how_can_i_help,Das,Ram,How Can I Help?,9780394729473,https://archive.org/details/howcanihelpstori00ramd
-solaris,Lem,Stanislaw,Solaris,9780156027601,https://archive.org/details/solaris00lems_0
-on_killing,Grossman,Dave,On Killing,9780316040938,https://openlibrary.org/books/OL23638068M/On_Killing
-infinite_jest,Foster Wallace,David,Infinite Jest,9780316920049,https://archive.org/details/infinitejestnove0000wall_g2m1
+name|author_last|author_first|title|isbn|url
+lnkavatara_sutra|Shan|Han|The Lankavatara Sutra|9788120816558|https://archive.org/details/lankavatarasutra0000unse_m7i2
+the_dispossessed|LeGuin|Ursula|The Dispossessed|9780063382930|https://archive.org/details/dispossessed00legu
+brave_new_world|Huxley|Alduous|Brave New World|9780060850524|https://archive.org/details/ost-english-brave_new_world_aldous_huxley
+island|Huxley|Alduous|Island|9780061561795|https://archive.org/details/island0000huxl
+the_winds_twelve_quarters|LeGuin|Ursula|The Wind's Twelve Quarters|9780060914349|https://openlibrary.org/books/OL3308859M/The_wind%27s_twelve_quarters
+be_here_now|Das|Ram|Be Here Now|9780517543054|https://archive.org/details/beherenowremembe0000ramd
+seraphim|Perry|Joshua|Seraphim|9781685891138|
+how_can_i_help|Das|Ram|How Can I Help?|9780394729473|https://archive.org/details/howcanihelpstori00ramd
+solaris|Lem|Stanislaw|Solaris|9780156027601|https://archive.org/details/solaris00lems_0
+on_killing|Grossman|Dave|On Killing|9780316040938|https://openlibrary.org/books/OL23638068M/On_Killing
+infinite_jest|Foster Wallace|David|Infinite Jest|9780316920049|https://archive.org/details/infinitejestnove0000wall_g2m1
