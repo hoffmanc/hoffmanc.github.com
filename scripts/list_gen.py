@@ -5,6 +5,7 @@ import csv
 from pathlib import Path
 from urllib.request import urlretrieve
 import shutil
+import subprocess
 
 if len(sys.argv) != 2:
     raise SystemExit(f"Usage: {sys.argv[0]} LIST_TYPE")
@@ -15,6 +16,14 @@ output_path = f"publish/{list_type}/index.html"
 
 tree = ET.parse(output_path)
 root = tree.getroot()
+
+pubdate = subprocess.check_output(
+    ["git", "log", "-1", "--format=%cd", "--date=iso", "--", list_path],
+    text=True
+).strip()
+time = root.find(".//time[@id='pubdate']")
+time.text = pubdate
+
 tbody = root.find(f".//table[@id='{list_type}']").find(f".//tbody")
 
 with open(list_path, newline="", encoding="utf-8") as f:
