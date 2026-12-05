@@ -120,3 +120,7 @@ div.pubdate {
   margin-left: 1em;
   margin-bottom: 0.5em;
 }
+
+table#books tr td {
+  padding: 1em;
+}

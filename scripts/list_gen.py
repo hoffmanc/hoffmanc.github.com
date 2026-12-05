@@ -4,7 +4,7 @@ import xml.etree.ElementTree as ET
 import csv
 from pathlib import Path
 from urllib.request import urlretrieve
-
+import shutil
 
 if len(sys.argv) != 2:
     raise SystemExit(f"Usage: {sys.argv[0]} LIST_TYPE")
@@ -15,31 +15,44 @@ output_path = f"publish/{list_type}/index.html"
 
 tree = ET.parse(output_path)
 root = tree.getroot()
-ul = root.find(f".//ul[@id='{list_type}']")
+tbody = root.find(f".//table[@id='{list_type}']").find(f".//tbody")
 
 with open(list_path, newline="", encoding="utf-8") as f:
     for row in csv.DictReader(f, delimiter="|"):
-        li = ET.Element("li")
-        ul.append(li)
-        a = ET.Element("a")
-        li.append(a)
-        a.set("name", row["name"])
+        tr = ET.Element("tr")
+        tbody.append(tr)
 
-        img_file = f"images/{row["isbn"]}-S.jpg"
-        url = f"https://covers.openlibrary.org/b/isbn/{row["isbn"]}-S.jpg"
-        if not Path(img_file).exists:
-            filename, headers = urlretrieve(url, img_file)
+        td = ET.Element("td")
+        tr.append(td)
+        a = ET.Element("a")
+        td.append(a)
+        a.set("name", row["name"])
+        img_file = row["cover_url"].rsplit("/", 1)[-1]
+        img_path = f"images/{img_file}"
+
+        if not Path(img_path).exists():
+            print(f"retrieving {img_path}")
+            filename, headers = urlretrieve(row["cover_url"], img_path)
+            shutil.copy(img_path, f"publish/{img_path}")
+
         img = ET.parse("templates/image.html").getroot()
-        img.set("src", url)
+        img.set("src", f"/{img_path}")
         a.append(img)
 
-        u = ET.Element("u")
-        u.text = row["title"]
-        a.append(u)
+        td = ET.Element("td")
+        tr.append(td)
+        td.text = row["title"]
 
-        span = ET.Element("span")
-        span.text = f"by {row["author_first"]} {row["author_last"]}"
-        a.append(span)
+        td = ET.Element("td")
+        tr.append(td)
+        td.text = f"{row["author_first"]} {row["author_last"]}"
+
+        td = ET.Element("td")
+        tr.append(td)
+        a = ET.Element("a")
+        td.append(a)
+        a.set("href", row["url"])
+        a.text = "Borrow"
 
 tree.write(output_path, encoding="utf-8", xml_declaration=False,
            short_empty_elements=False)
