@@ -7,3 +7,4 @@ clean
 copy
 gen
 list books
+list feelies

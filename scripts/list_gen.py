@@ -22,22 +22,24 @@ with open(list_path, newline="", encoding="utf-8") as f:
         tr = ET.Element("tr")
         tbody.append(tr)
 
-        td = ET.Element("td")
-        tr.append(td)
-        a = ET.Element("a")
-        td.append(a)
-        a.set("name", row["name"])
-        img_file = row["cover_url"].rsplit("/", 1)[-1]
-        img_path = f"images/{img_file}"
+        if "cover_url" in row:
+            td = ET.Element("td")
+            tr.append(td)
+            a = ET.Element("a")
+            td.append(a)
+            a.set("name", row["name"])
 
-        if not Path(img_path).exists():
-            print(f"retrieving {img_path}")
-            filename, headers = urlretrieve(row["cover_url"], img_path)
-            shutil.copy(img_path, f"publish/{img_path}")
+            img_file = row["cover_url"].rsplit("/", 1)[-1]
+            img_path = f"images/{img_file}"
 
-        img = ET.parse("templates/image.html").getroot()
-        img.set("src", f"/{img_path}")
-        a.append(img)
+            if not Path(img_path).exists():
+                print(f"retrieving {img_path}")
+                filename, headers = urlretrieve(row["cover_url"], img_path)
+                shutil.copy(img_path, f"publish/{img_path}")
+
+            img = ET.parse("templates/image.html").getroot()
+            img.set("src", f"/{img_path}")
+            a.append(img)
 
         td = ET.Element("td")
         tr.append(td)
@@ -45,19 +47,31 @@ with open(list_path, newline="", encoding="utf-8") as f:
         td.append(u)
         u.text = row["title"]
 
-        td = ET.Element("td")
-        tr.append(td)
-        td.text = f"{row["author_first"]} {row["author_last"]}"
+        if "scene_quote" in row:
+            td = ET.Element("td")
+            tr.append(td)
+            i = ET.Element("i")
+            td.append(i)
+            i.text = f"({row["scene_time"]})"
+            div = ET.Element("div")
+            td.append(div)
+            div.text = row["scene_quote"]
 
-        td = ET.Element("td")
-        tr.append(td)
-        if row["url"] != "":
-            a = ET.Element("a")
-            td.append(a)
-            a.set("href", row["url"])
-            a.text = "borrow"
-        else:
-            td.text = "unavailable"
+        if "author_last" in row:
+            td = ET.Element("td")
+            tr.append(td)
+            td.text = f"{row["author_first"]} {row["author_last"]}"
+
+        if "url" in row:
+            td = ET.Element("td")
+            tr.append(td)
+            if row["url"] != "":
+                a = ET.Element("a")
+                td.append(a)
+                a.set("href", row["url"])
+                a.text = "view"
+            else:
+                td.text = "unavailable"
 
 tree.write(output_path, encoding="utf-8", xml_declaration=False,
            short_empty_elements=False)
