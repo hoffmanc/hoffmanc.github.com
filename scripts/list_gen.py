@@ -41,7 +41,9 @@ with open(list_path, newline="", encoding="utf-8") as f:
 
         td = ET.Element("td")
         tr.append(td)
-        td.text = row["title"]
+        u = ET.Element("u")
+        td.append(u)
+        u.text = row["title"]
 
         td = ET.Element("td")
         tr.append(td)
