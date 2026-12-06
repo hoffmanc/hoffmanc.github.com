@@ -16,29 +16,19 @@ function copy {
   rsync -a \
     --exclude='/.git/' \
     --exclude='/publish/' \
+    --exclude='/templates/' \
     ./ publish/
 }
 
 function gen {
-  while IFS= read -r -d '' file; do
-    if [[ "$(dirname "$file")" == *"templates"* ]]; then
-      continue
-    fi
-
-    origfile=`echo "$file" | sed 's@publish/@@'`
-    pubdate=`git log -1 --format=%cd --date=iso -- "$origfile"`
-    echo "<div class=\"pubdate\">Last edited: <time datetime=\"$pubdate\">$pubdate</time></div>" > /tmp/publine
-
-    tmp="${file}.tmp"
-    cat publish/templates/header.html "$file" /tmp/publine publish/templates/footer.html > "$tmp"
-    mv "$tmp" "$file"
-  done < <(find publish -type f -name '*.html' -print0)
+  find publish -type f -name '*.html' | while read file
+  do
+    scripts/gen.py $file
+  done
 }
 
-function list {
+function list_gen {
   local ltype=$1
-  cat templates/header.html \
-    $ltype/index.html \
-    templates/footer.html > publish/$ltype/index.html
+  # scripts/gen.py $ltype/index.html
   scripts/list_gen.py $ltype
 }

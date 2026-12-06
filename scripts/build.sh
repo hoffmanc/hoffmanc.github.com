@@ -6,5 +6,5 @@ source scripts/lib.sh
 clean
 copy
 gen
-list books
-list feelies
+list_gen books
+list_gen feelies
