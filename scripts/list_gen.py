@@ -2,10 +2,8 @@
 import sys
 import xml.etree.ElementTree as ET
 import csv
-from pathlib import Path
-from urllib.request import urlretrieve
-import shutil
-import subprocess
+import lib
+from lib import get_cached_image
 
 if len(sys.argv) != 2:
     raise SystemExit(f"Usage: {sys.argv[0]} LIST_TYPE")
@@ -16,13 +14,6 @@ output_path = f"publish/{list_type}/index.html"
 
 tree = ET.parse(output_path)
 root = tree.getroot()
-
-pubdate = subprocess.check_output(
-    ["git", "log", "-1", "--format=%cd", "--date=iso", "--", list_path],
-    text=True
-).strip()
-time = root.find(".//time[@id='pubdate']")
-time.text = pubdate
 
 tbody = root.find(f".//table[@id='{list_type}']").find(f".//tbody")
 
@@ -38,16 +29,7 @@ with open(list_path, newline="", encoding="utf-8") as f:
             td.append(a)
             a.set("name", row["name"])
 
-            img_file = row["cover_url"].rsplit("/", 1)[-1]
-            img_path = f"images/{img_file}"
-
-            if not Path(img_path).exists():
-                print(f"retrieving {img_path}")
-                filename, headers = urlretrieve(row["cover_url"], img_path)
-                shutil.copy(img_path, f"publish/{img_path}")
-
-            img = ET.parse("templates/image.html").getroot()
-            img.set("src", f"/{img_path}")
+            img = get_cached_image(row["cover_url"])
             a.append(img)
 
         td = ET.Element("td")
