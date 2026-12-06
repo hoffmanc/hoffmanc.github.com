@@ -2,7 +2,6 @@
 import sys
 import xml.etree.ElementTree as ET
 import csv
-import lib
 from urllib.request import urlretrieve
 from pathlib import Path
 
