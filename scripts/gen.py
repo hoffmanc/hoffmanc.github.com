@@ -1,8 +1,17 @@
 #!/usr/bin/env python3
 import sys
 import xml.etree.ElementTree as ET
-from lib import set_pubdate
 import re
+import subprocess
+
+def set_pubdate(file, root):
+    pubdate = subprocess.check_output(
+        ["git", "log", "-1", "--format=%cd", "--date=iso", "--", file],
+        text=True
+    ).strip()
+    time = root.find(".//time[@id='pubdate']")
+    time.text = pubdate
+
 
 if len(sys.argv) != 2:
     raise SystemExit(f"Usage: {sys.argv[0]} CONTENT_FILE")

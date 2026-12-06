@@ -3,7 +3,21 @@ import sys
 import xml.etree.ElementTree as ET
 import csv
 import lib
-from lib import get_cached_image
+from urllib.request import urlretrieve
+from pathlib import Path
+
+def get_cached_image(url):
+    img_file = url.rsplit("/", 1)[-1]
+    img_path = f"images/{img_file}"
+
+    if not Path(img_path).exists():
+        print(f"retrieving {img_path}")
+        filename, headers = urlretrieve(url, img_path)
+        shutil.copy(img_path, f"publish/{img_path}")
+
+    img = ET.parse("templates/image.html").getroot()
+    img.set("src", f"/{img_path}")
+    return img
 
 if len(sys.argv) != 2:
     raise SystemExit(f"Usage: {sys.argv[0]} LIST_TYPE")
