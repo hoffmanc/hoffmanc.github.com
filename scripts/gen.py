@@ -12,7 +12,6 @@ def set_pubdate(file, root):
     time = root.find(".//time[@id='pubdate']")
     time.text = pubdate
 
-
 if len(sys.argv) != 2:
     raise SystemExit(f"Usage: {sys.argv[0]} CONTENT_FILE")
 
@@ -28,6 +27,10 @@ set_pubdate(content_path, wrapper_root)
 body = wrapper_root.find(".//body")
 main_idx = list(body).index(wrapper_root.find(".//main"))
 body[main_idx] = root
+
+h1 = body.find(".//h1")
+title = wrapper_root.find(".//title")
+title.text = h1.text
 
 wrapper_tree.write(output_path, encoding="utf-8", xml_declaration=False,
            short_empty_elements=False)
