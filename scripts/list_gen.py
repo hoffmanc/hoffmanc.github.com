@@ -57,23 +57,21 @@ def main():
         for row in reader:
             tr = ET.Element("tr")
             tbody.append(tr)
+            td = ET.Element("td")
+            tr.append(td)
 
             if "cover_url" in row:
                 if row["cover_url"] is None:
                    row["cover_url"] = cover_url(list_type, row)
-                   row_changed = True
-                if row["cover_url"] is None:
-                    break
+                   row_changed = row["cover_url"] is not None
+                if row["cover_url"] is not None:
+                    a = ET.Element("a")
+                    td.append(a)
+                    a.set("name", row["title"])
+                    img = get_cached_image(row["cover_url"])
+                    a.append(img)
 
-                td = ET.Element("td")
-                tr.append(td)
-                a = ET.Element("a")
-                td.append(a)
-                a.set("name", row["title"])
-
-                img = get_cached_image(row["cover_url"])
-                a.append(img)
-
+            # title
             td = ET.Element("td")
             tr.append(td)
             u = ET.Element("u")
