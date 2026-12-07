@@ -27,7 +27,7 @@ async function main() {
     counter = Number.parseInt(val.val, 10);
   }
   counter += 1;
-  const foo = await set(counter_key, String(counter));
+  await set(counter_key, String(counter));
 }
 
 main()
