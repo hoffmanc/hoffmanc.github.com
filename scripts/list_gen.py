@@ -19,6 +19,12 @@ def cover_url(list_type, row):
                 "Authorization": f"Bearer {tmdb_key}",
                 "accept": "application/json",
             })
+        print(response)
+        if response.status_code != 200:
+            if "Retry-After" in response.headers:
+                raise requests.exceptions.RequestException(f"must retry after {response.headers["Retry-After"]}")
+            else:
+                raise requests.exceptions.RequestException(f"unknown API error")
         results = response.json()["results"]
         poster_path = results[0]["poster_path"]
         return  f"https://image.tmdb.org/t/p/w92{poster_path}"
@@ -103,14 +109,14 @@ def main():
                     a.text = "view"
                 else:
                     td.text = "unavailable"
-        rows.append(row)
+            rows.append(row)
 
     tree.write(output_path, encoding="utf-8", xml_declaration=False,
                short_empty_elements=False)
 
     if row_changed:
         with open(list_path, "w", newline="", encoding="utf-8") as f:
-            writer = csv.DictWriter(f, fieldnames=fieldnames)
+            writer = csv.DictWriter(f, fieldnames=fieldnames, delimiter="|")
             writer.writeheader()
             writer.writerows(rows)
 
