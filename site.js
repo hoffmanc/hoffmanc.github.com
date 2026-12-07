@@ -27,7 +27,13 @@ async function main() {
     counter = Number.parseInt(val.val, 10);
   }
   counter += 1;
-  const foo = await set(counter_key, String(counter));
+
+  // execute most of the the logic locally for visibility
+  if (window.location.hostname == "localhost"){
+    return;
+  }
+
+  await set(counter_key, String(counter));
 }
 
 main()
