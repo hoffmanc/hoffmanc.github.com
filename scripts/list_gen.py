@@ -8,26 +8,42 @@ import requests
 import shutil
 from urllib.parse import urlencode
 
-def cover_url(list_type, row):
-    if list_type == "books" and row["isbn"] is not None:
-        return f"https://covers.openlibrary.org/b/isbn/{row["isbn"]}-S.jpg"
-    else:
-        tmdb_key = Path("scripts/tmdb_api_key").read_text().strip()
-        query = urlencode({ "query": row["title"] })
-        tmdb_url = f"https://api.themoviedb.org/3/search/movie?{query}"
-        response = requests.get(tmdb_url, headers={
-                "Authorization": f"Bearer {tmdb_key}",
-                "accept": "application/json",
-            })
-        print(response)
-        if response.status_code != 200:
-            if "Retry-After" in response.headers:
-                raise requests.exceptions.RequestException(f"must retry after {response.headers["Retry-After"]}")
-            else:
-                raise requests.exceptions.RequestException(f"unknown API error")
-        results = response.json()["results"]
-        poster_path = results[0]["poster_path"]
-        return  f"https://image.tmdb.org/t/p/w92{poster_path}"
+TMDB_KEY = Path("scripts/tmdb_api_key").read_text().strip()
+
+def populate_book(row):
+    if row["cover_url"] is not None:
+        return False
+
+    if row["isbn"] is not None:
+        row["cover_url"] = f"https://covers.openlibrary.org/b/isbn/{row["isbn"]}-S.jpg"
+        return True
+
+def populate_feelie(row):
+    if row["cover_url"] is not None:
+        return False
+
+    query = urlencode({ "query": row["title"] })
+    tmdb_url = f"https://api.themoviedb.org/3/search/movie?{query}"
+    response = requests.get(tmdb_url, headers={
+            "Authorization": f"Bearer {TMDB_KEY}",
+            "accept": "application/json",
+        })
+
+    if response.status_code != 200:
+        if "Retry-After" in response.headers:
+            raise requests.exceptions.RequestException(f"must retry after {response.headers["Retry-After"]}")
+        else:
+            raise requests.exceptions.RequestException(f"unknown API error")
+
+    results = response.json()["results"]
+
+    if len(results) == 0:
+        return False
+
+    poster_path = results[0]["poster_path"]
+    row["cover_url"] = f"https://image.tmdb.org/t/p/w92{poster_path}"
+    row["url"] = f"https://themoviedb.org/movie/{results[0]["id"]}"
+    return True
 
 def get_cached_image(url):
     img_file = url.rsplit("/", 1)[-1]
@@ -59,23 +75,25 @@ def main():
         reader = csv.DictReader(f, delimiter="|")
         fieldnames = reader.fieldnames
         rows = []
-        row_changed = False
+        rows_changed = False
+
         for row in reader:
+            if list_type == "book":
+                rows_changed = rows_changed or populate_book(row)
+            else:
+                rows_changed = rows_changed or populate_feelie(row)
+
             tr = ET.Element("tr")
             tbody.append(tr)
             td = ET.Element("td")
             tr.append(td)
 
-            if "cover_url" in row:
-                if row["cover_url"] is None:
-                   row["cover_url"] = cover_url(list_type, row)
-                   row_changed = row["cover_url"] is not None
-                if row["cover_url"] is not None:
-                    a = ET.Element("a")
-                    td.append(a)
-                    a.set("name", row["title"])
-                    img = get_cached_image(row["cover_url"])
-                    a.append(img)
+            if row["cover_url"] is not None:
+                a = ET.Element("a")
+                td.append(a)
+                a.set("name", row["title"])
+                img = get_cached_image(row["cover_url"])
+                a.append(img)
 
             # title
             td = ET.Element("td")
@@ -99,22 +117,22 @@ def main():
                 tr.append(td)
                 td.text = f"{row["author_first"]} {row["author_last"]}"
 
-            if "url" in row:
-                td = ET.Element("td")
-                tr.append(td)
-                if row["url"] != "":
-                    a = ET.Element("a")
-                    td.append(a)
-                    a.set("href", row["url"])
-                    a.text = "view"
-                else:
-                    td.text = "unavailable"
+            td = ET.Element("td")
+            tr.append(td)
+            if row["url"] is not None and row["url"] != "":
+                a = ET.Element("a")
+                td.append(a)
+                a.set("href", row["url"])
+                a.text = "view"
+            else:
+                td.text = "unavailable"
+
             rows.append(row)
 
     tree.write(output_path, encoding="utf-8", xml_declaration=False,
                short_empty_elements=False)
 
-    if row_changed:
+    if rows_changed:
         with open(list_path, "w", newline="", encoding="utf-8") as f:
             writer = csv.DictWriter(f, fieldnames=fieldnames, delimiter="|")
             writer.writeheader()
