@@ -19,9 +19,10 @@ def populate_book(row):
         return True
 
 def populate_feelie(row):
-    if row["cover_url"] is not None:
+    if row["cover_url"] is not None and row["cover_url"] != "":
         return False
 
+    print(f"fetching tmdb data for {row["title"]}")
     query = urlencode({ "query": row["title"] })
     tmdb_url = f"https://api.themoviedb.org/3/search/movie?{query}"
     response = requests.get(tmdb_url, headers={
@@ -78,10 +79,12 @@ def main():
         rows_changed = False
 
         for row in reader:
-            if list_type == "book":
+            if list_type == "books":
                 rows_changed = rows_changed or populate_book(row)
             else:
                 rows_changed = rows_changed or populate_feelie(row)
+
+            print(rows_changed)
 
             tr = ET.Element("tr")
             tbody.append(tr)
