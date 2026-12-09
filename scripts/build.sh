@@ -24,6 +24,10 @@ function gen {
   find publish -type f -name '*.html' | while read file
   do
     scripts/gen.py $file
+    if [[ $file != "publish/links/index.html" ]]
+    then
+        scripts/links_gen.py $file
+    fi
   done
 }
 
