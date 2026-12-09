@@ -24,12 +24,15 @@ function gen {
   find publish -type f -name '*.html' | while read file
   do
     scripts/gen.py $file
+    if [[ $file != "publish/links/index.html" ]]
+    then
+        scripts/links_gen.py $file
+    fi
   done
 }
 
 function list_gen {
   local ltype=$1
-  # scripts/gen.py $ltype/index.html
   scripts/list_gen.py $ltype
 }
 

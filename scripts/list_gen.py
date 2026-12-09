@@ -84,8 +84,6 @@ def main():
             else:
                 rows_changed = rows_changed or populate_feelie(row)
 
-            print(rows_changed)
-
             tr = ET.Element("tr")
             tbody.append(tr)
             td = ET.Element("td")
@@ -122,7 +120,7 @@ def main():
 
             td = ET.Element("td")
             tr.append(td)
-            if row["url"] is not None and row["url"] != "":
+            if "url" in row and row["url"] is not None and row["url"] != "":
                 a = ET.Element("a")
                 td.append(a)
                 a.set("href", row["url"])
