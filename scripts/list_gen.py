@@ -11,7 +11,7 @@ from urllib.parse import urlencode
 TMDB_KEY = Path("scripts/tmdb_api_key").read_text().strip()
 
 def populate_book(row):
-    if row["cover_url"] is not None:
+    if row["cover_url"] is not None and row["cover_url"] != "" and row["url"] is not None and row["url"] != "":
         return False
 
     if row["isbn"] is not None:
@@ -19,7 +19,7 @@ def populate_book(row):
         return True
 
 def populate_feelie(row):
-    if row["cover_url"] is not None and row["cover_url"] != "":
+    if row["cover_url"] is not None and row["cover_url"] != "" and row["url"] is not None and row["url"] != "":
         return False
 
     print(f"fetching tmdb data for {row["title"]}")
@@ -41,9 +41,10 @@ def populate_feelie(row):
     if len(results) == 0:
         return False
 
+    tmdb_id = results[0]["id"]
     poster_path = results[0]["poster_path"]
     row["cover_url"] = f"https://image.tmdb.org/t/p/w92{poster_path}"
-    row["url"] = f"https://themoviedb.org/movie/{results[0]["id"]}"
+    row["url"] = f"https://themoviedb.org/movie/{tmdb_id}"
     return True
 
 def get_cached_image(url):
@@ -80,9 +81,11 @@ def main():
 
         for row in reader:
             if list_type == "books":
-                rows_changed = rows_changed or populate_book(row)
+                row_changed = populate_book(row)
+                rows_changed = rows_changed or row_changed
             else:
-                rows_changed = rows_changed or populate_feelie(row)
+                row_changed = populate_feelie(row)
+                rows_changed = rows_changed or row_changed
 
             tr = ET.Element("tr")
             tbody.append(tr)
@@ -120,7 +123,7 @@ def main():
 
             td = ET.Element("td")
             tr.append(td)
-            if "url" in row and row["url"] is not None and row["url"] != "":
+            if row["url"] is not None and row["url"] != "":
                 a = ET.Element("a")
                 td.append(a)
                 a.set("href", row["url"])
