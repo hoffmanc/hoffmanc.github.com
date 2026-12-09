@@ -38,6 +38,9 @@ h1 {
 
 section {
   margin: 1em;
+  border-left: 3px solid #36486bc7;
+  padding: 0.5em 1em;
+  border-radius: 10px;
 }
 
 /*
