@@ -29,7 +29,6 @@ function gen {
 
 function list_gen {
   local ltype=$1
-  # scripts/gen.py $ltype/index.html
   scripts/list_gen.py $ltype
 }
 
