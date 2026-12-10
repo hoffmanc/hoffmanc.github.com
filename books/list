@@ -1,12 +1,12 @@
-name,author_last,author_first,title,isbn,url,cover_url
-lnkavatara_sutra,Shan,Han,The Lankavatara Sutra,9788120816558,https://archive.org/details/lankavatarasutra0000unse_m7i2,https://covers.openlibrary.org/b/isbn/9788120816558-S.jpg
-the_dispossessed,LeGuin,Ursula,The Dispossessed,9780063382930,https://archive.org/details/dispossessed00legu,https://covers.openlibrary.org/b/isbn/9780063382930-S.jpg
-brave_new_world,Huxley,Alduous,Brave New World,9780060850524,https://archive.org/details/ost-english-brave_new_world_aldous_huxley,https://covers.openlibrary.org/b/isbn/9780060850524-S.jpg
-island,Huxley,Alduous,Island,9780061561795,https://archive.org/details/island0000huxl,https://covers.openlibrary.org/b/isbn/9780061561795-S.jpg
-the_winds_twelve_quarters,LeGuin,Ursula,The Wind's Twelve Quarters,9780060914349,https://openlibrary.org/books/OL3308859M/The_wind%27s_twelve_quarters,https://covers.openlibrary.org/b/isbn/9780060914349-S.jpg
-be_here_now,Das,Ram,Be Here Now,9780517543054,https://archive.org/details/beherenowremembe0000ramd,https://covers.openlibrary.org/b/isbn/9780517543054-S.jpg
-seraphim,Perry,Joshua,Seraphim,9781685891138,,https://covers.openlibrary.org/b/isbn/9781685891138-S.jpg
-how_can_i_help,Das,Ram,How Can I Help?,9780394729473,https://archive.org/details/howcanihelpstori00ramd,https://covers.openlibrary.org/b/isbn/9780394729473-S.jpg
-solaris,Lem,Stanislaw,Solaris,9780156027601,https://archive.org/details/solaris00lems_0,https://covers.openlibrary.org/b/isbn/9780156027601-S.jpg
-on_killing,Grossman,Dave,On Killing,9780316040938,https://openlibrary.org/books/OL23638068M/On_Killing,https://covers.openlibrary.org/b/isbn/9780316040938-S.jpg
-infinite_jest,Foster Wallace,David,Infinite Jest,9780316920049,https://archive.org/details/infinitejestnove0000wall_g2m1,https://covers.openlibrary.org/b/isbn/9780316920049-S.jpg
+name|author_last|author_first|title|isbn|url|cover_url
+lnkavatara_sutra|Shan|Han|The Lankavatara Sutra|9788120816558|https://archive.org/details/lankavatarasutra0000unse_m7i2|https://covers.openlibrary.org/b/isbn/9788120816558-S.jpg
+the_dispossessed|LeGuin|Ursula|The Dispossessed|9780063382930|https://archive.org/details/dispossessed00legu|https://covers.openlibrary.org/b/isbn/9780063382930-S.jpg
+brave_new_world|Huxley|Alduous|Brave New World|9780060850524|https://archive.org/details/ost-english-brave_new_world_aldous_huxley|https://covers.openlibrary.org/b/isbn/9780060850524-S.jpg
+island|Huxley|Alduous|Island|9780061561795|https://archive.org/details/island0000huxl|https://covers.openlibrary.org/b/isbn/9780061561795-S.jpg
+the_winds_twelve_quarters|LeGuin|Ursula|The Wind's Twelve Quarters|9780060914349|https://openlibrary.org/books/OL3308859M/The_wind%27s_twelve_quarters|https://covers.openlibrary.org/b/isbn/9780060914349-S.jpg
+be_here_now|Das|Ram|Be Here Now|9780517543054|https://archive.org/details/beherenowremembe0000ramd|https://covers.openlibrary.org/b/isbn/9780517543054-S.jpg
+seraphim|Perry|Joshua|Seraphim|9781685891138||https://covers.openlibrary.org/b/isbn/9781685891138-S.jpg
+how_can_i_help|Das|Ram|How Can I Help?|9780394729473|https://archive.org/details/howcanihelpstori00ramd|https://covers.openlibrary.org/b/isbn/9780394729473-S.jpg
+solaris|Lem|Stanislaw|Solaris|9780156027601|https://archive.org/details/solaris00lems_0|https://covers.openlibrary.org/b/isbn/9780156027601-S.jpg
+on_killing|Grossman|Dave|On Killing|9780316040938|https://openlibrary.org/books/OL23638068M/On_Killing|https://covers.openlibrary.org/b/isbn/9780316040938-S.jpg
+infinite_jest|Foster Wallace|David|Infinite Jest|9780316920049|https://archive.org/details/infinitejestnove0000wall_g2m1|https://covers.openlibrary.org/b/isbn/9780316920049-S.jpg
