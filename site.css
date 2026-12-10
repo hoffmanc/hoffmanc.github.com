@@ -127,3 +127,7 @@ div.pubdate {
 table.list_gen tr td {
   padding: 1em;
 }
+
+img#housing_price_index {
+  width: 100%;
+}

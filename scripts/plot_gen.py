@@ -1,27 +1,27 @@
 #!/usr/bin/env python3
 import pandas as pd
 import matplotlib.pyplot as plt
+import numpy as np
 
 df = pd.read_csv("data/housing.csv")
-
-# Convert year and month number into a date for the timeline
-df["date"] = pd.to_datetime(
-    df["yr"].astype(str) + "-" + df["period"].astype(str).str.zfill(2) + "-01"
-)
-
-df = df.sort_values("date")
-
 fig, ax = plt.subplots(figsize=(11, 5))
-ax.plot(df["date"], df["index_nsa"], label="Not seasonally adjusted")
-ax.plot(df["date"], df["index_sa"], label="Seasonally adjusted")
+df = df[df["hpi_type"].isin(["traditional", "manufactured"])].copy()
+df = df.sort_values(["yr", "period"])
+months = df["period"].map({1: 1, 2: 4, 3: 7, 4: 10})
+df["date"] = pd.to_datetime(
+    {"year": df["yr"], "month": months, "day": 1}
+)
+for hpi_type, group in df.groupby("hpi_type"):
+    ax.plot(group["date"], group["index_nsa"], label=hpi_type.title())
 
 ax.set(
-    title="East North Central Division — House Price Index",
+    title="House Price Index - National (Quarterly)",
     xlabel="Date",
     ylabel="House Price Index",
 )
+
 ax.grid(True, alpha=0.3)
 ax.legend()
 fig.autofmt_xdate()
 plt.tight_layout()
-plt.show()
+fig.savefig("data/housing_price_index.png", dpi=300, bbox_inches="tight")
