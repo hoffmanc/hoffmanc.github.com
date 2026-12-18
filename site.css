@@ -101,6 +101,7 @@ footer a:visited {
 
 footer div {
   display: inline-block;
+  width: 20%;
 }
 
 div#they_are_watching {
