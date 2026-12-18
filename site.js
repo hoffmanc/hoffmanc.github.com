@@ -21,16 +21,17 @@ async function get(key) {
 async function main() {
   const counter_key = "53309da9-2340-40e3-bf5e-032835bd60f3";
 
-  let counter = { total: 0 };
+  let counter = { total: 0, [window.location.pathname]: 0 };
   const val = await get(counter_key);
   if(val.status == "SUCCESS" && val.val != "NaN") {
     if(val.val.match(/^\d+$/)) {
-      counter = { total: Number.parseInt(val.val, 10) };
+      counter.total = Number.parseInt(val.val, 10);
     } else {
       counter = JSON.parse(val.val);
     }
   }
   counter.total += 1;
+  counter[window.location.pathname] += 1;
 
   const counter_div = document.querySelector("#counter")
   counter_div.textContent = `Visits: ${counter.total}`;
