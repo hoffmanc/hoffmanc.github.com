@@ -23,12 +23,8 @@ async function main() {
 
   let counter = { total: 0, [window.location.pathname]: 0 };
   const val = await get(counter_key);
-  if(val.status == "SUCCESS" && val.val != "NaN") {
-    if(val.val.match(/^\d+$/)) {
-      counter.total = Number.parseInt(val.val, 10);
-    } else {
-      counter = JSON.parse(val.val);
-    }
+  if(val.status == "SUCCESS" && val.val != "NaN" && !val.val.match(/^\d+$/)) {
+    counter = JSON.parse(val.val);
   }
   counter.total += 1;
   counter[window.location.pathname] += 1;
